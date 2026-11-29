@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codebilon — Learn by Building</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand"><span class="brand-icon">&lt;/&gt;</span> Codebilon</div>
+        <div class="top-status"><span class="status-dot"></span> Development environment</div>
+    </header>
+
+    <main class="page">
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR ONLINE DEVELOPMENT SPACE</p>
+                <h1>Build something.</h1>
+                <p class="subtitle">Write code, run it, understand errors, and improve.</p>
+            </div>
+            <div class="welcome-mark">&lt;code&gt;</div>
+        </section>
+
+        <section class="workspace">
+            <div class="workspace-head">
+                <div class="file-label"><span class="file-icon">●</span> main.<span id="fileExtension">py</span></div>
+                <div class="toolbar">
+                    <select id="language" aria-label="Programming language">
+                        <option value="python">Python</option>
+                        <option value="cpp">C++</option>
+                        <option value="csharp">C#</option>
+                    </select>
+                    <button id="clearButton" class="secondary-button">Clear code</button>
+                    <button id="runButton" class="run-button">▶ Run</button>
+                </div>
+            </div>
+
+            <div class="editor-wrap">
+                <textarea id="codeEditor"></textarea>
+                <div id="suggestions" class="suggestions hidden"></div>
+            </div>
+
+            <div class="editor-footer">
+                <span id="editorLanguage">Python</span>
+                <span>Autocomplete: Enter to accept</span>
+            </div>
+
+            <section class="console">
+                <div class="panel-heading">
+                    <div><span class="terminal-icon">›_</span> Output</div>
+                    <button id="clearOutput" class="text-button">Clear output</button>
+                </div>
+                <pre id="output">Your program's output will appear here.</pre>
+            </section>
+
+            <section class="error-panel">
+                <div class="panel-heading">
+                    <div><span class="error-icon">!</span> Code analysis</div>
+                    <span id="analysisStatus" class="analysis-status">Waiting for code</span>
+                </div>
+                <div id="analysis">
+                    Run your Python code to see errors and correction suggestions here.
+                </div>
+            </section>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="info-card">
+                <span class="card-symbol">01</span>
+                <h3>Write your own code</h3>
+                <p>Codebilon helps you understand your work instead of writing entire programs for you.</p>
+            </article>
+            <article class="info-card">
+                <span class="card-symbol">02</span>
+                <h3>Understand errors</h3>
+                <p>Get a useful explanation and a possible correction when something goes wrong.</p>
+            </article>
+            <article class="info-card">
+                <span class="card-symbol">03</span>
+                <h3>Keep improving</h3>
+                <p>Use suggestions and explanations to learn programming step by step.</p>
+            </article>
+        </section>
+
+        <footer>Codebilon <span>•</span> Built for people learning to build.</footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
